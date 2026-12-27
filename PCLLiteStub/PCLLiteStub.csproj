@@ -1,0 +1,44 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net48</TargetFramework>
+    <AssemblyName>PCL Lite</AssemblyName>
+    <RootNamespace>PCLLiteStub</RootNamespace>
+    <ApplicationIcon>..\Plain Craft Launcher 2\Images\icon.ico</ApplicationIcon>
+    <ApplicationManifest>..\Plain Craft Launcher 2\app.manifest</ApplicationManifest>
+    <OutDir>..\Plain Craft Launcher 2\bin\</OutDir>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    <AppendRuntimeIdentifierToOutputPath>false</AppendRuntimeIdentifierToOutputPath>
+    <Deterministic>true</Deterministic>
+    <LangVersion>7.3</LangVersion>
+    <Optimize>true</Optimize>
+    <DebugType>none</DebugType>
+    <DebugSymbols>false</DebugSymbols>
+  </PropertyGroup>
+
+  <PropertyGroup>
+    <Product>PCL Lite</Product>
+    <Title>PCL Lite</Title>
+    <Description>Minecraft 轻量化启动器</Description>
+    <Version>2.14.0.0</Version>
+    <FileVersion>2.14.0.0</FileVersion>
+    <AssemblyVersion>2.14.0.0</AssemblyVersion>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <EmbeddedResource Include="Compressed\PCL.Core.exe.gz" LogicalName="PCL.Core" />
+    <EmbeddedResource Include="Compressed\PCLCS.dll.gz" LogicalName="PCLCS" />
+    <EmbeddedResource Include="Compressed\MeloongCore.dll.gz" LogicalName="MeloongCore" />
+    <EmbeddedResource Include="Compressed\MeloongCore.Wpf.dll.gz" LogicalName="MeloongCore.Wpf" />
+    <EmbeddedResource Include="Compressed\Microsoft.Win32.Registry.dll.gz" LogicalName="Microsoft.Win32.Registry" />
+    <EmbeddedResource Include="Compressed\Newtonsoft.Json.dll.gz" LogicalName="Newtonsoft.Json" />
+    <EmbeddedResource Include="Compressed\Ookii.Dialogs.Wpf.dll.gz" LogicalName="Ookii.Dialogs.Wpf" />
+    <EmbeddedResource Include="Compressed\ThrottleDebounce.dll.gz" LogicalName="ThrottleDebounce" />
+  </ItemGroup>
+
+  <Target Name="CompressPayloads" BeforeTargets="PrepareResources" Condition="'$(SkipCompress)' != 'true'">
+    <Exec Command="powershell -NoProfile -ExecutionPolicy Bypass -File &quot;$(ProjectDir)compress-payloads.ps1&quot;" />
+  </Target>
+
+</Project>
